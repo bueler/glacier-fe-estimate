@@ -1,0 +1,56 @@
+% UAF color theme for Gemini (https://github.com/anishathalye/gemini)
+% blue blocks/titles, black text, faded-yellow background
+
+% ====================
+% Definitions
+% ====================
+
+\definecolor{uafblue}{HTML}{236192}          % UAF blue
+\definecolor{uafgold}{HTML}{FFCD00}          % UAF gold
+\colorlet{fadedyellow}{uafgold!5!white}     % background
+\colorlet{lightblue}{uafblue!10!white}
+
+% ====================
+% Theme
+% ====================
+
+% Basic colors
+\setbeamercolor{background canvas}{bg=fadedyellow}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{palette primary}{fg=black,bg=white}
+\setbeamercolor{palette secondary}{fg=black,bg=white}
+\setbeamercolor{palette tertiary}{bg=black,fg=white}
+\setbeamercolor{palette quaternary}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=uafblue}
+
+% Headline (also used by footer)
+\setbeamercolor{headline}{fg=white,bg=uafblue}
+\setbeamercolor{headline rule}{bg=uafgold}
+
+% Block: solid blue title bar, body on background
+\setbeamercolor{block title}{fg=white,bg=uafblue}
+\setbeamercolor{block separator}{bg=uafblue}
+\setbeamercolor{block body}{fg=black}
+
+% Alert block: blue title bar, white body
+\setbeamercolor{block title alerted}{fg=white,bg=uafblue}
+\setbeamercolor{block separator alerted}{bg=uafblue}
+\setbeamercolor{block body alerted}{fg=black,bg=white}
+
+% Example block: blue title bar, light-blue body
+\setbeamercolor{block title example}{fg=white,bg=uafblue}
+\setbeamercolor{block separator example}{bg=uafblue}
+\setbeamercolor{block body example}{fg=black,bg=lightblue}
+
+% Heading
+\setbeamercolor{heading}{fg=uafblue}
+
+% Itemize
+\setbeamercolor{item}{fg=uafblue}
+
+% Bibliography
+\setbeamercolor{bibliography item}{fg=black}
+\setbeamercolor{bibliography entry author}{fg=black}
+\setbeamercolor{bibliography entry title}{fg=black}
+\setbeamercolor{bibliography entry location}{fg=black}
+\setbeamercolor{bibliography entry note}{fg=black}

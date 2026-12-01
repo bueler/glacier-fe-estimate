@@ -1,0 +1,161 @@
+% AGU26 poster: max 44in x 44in, keep content >= 1in from edge
+% build with:  lualatex poster.tex
+% theme: Gemini (https://github.com/anishathalye/gemini, MIT license; see LICENSE-gemini.md)
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[size=custom,width=111.76,height=111.76,scale=1.2]{beamerposter} % 44"x44" in cm
+\usetheme{gemini}
+\usecolortheme{uaf}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{anyfontsize}
+\graphicspath{{../../paper/genfigs/}{../../paper/figs/}{../../py/}}
+
+% body text: Lato Regular (Gemini default is Lato Light, which reads as grey)
+\setsansfont{Lato}[
+  UprightFont=*-Regular,
+  ItalicFont=*-Italic,
+  BoldFont=*-Bold,
+  BoldItalicFont=*-BoldItalic
+]
+
+% footer: compact blue band running to the bottom edge;
+% bottom padding keeps logos > 1in from edge (AGU rule)
+\setbeamertemplate{footline}{
+  \ifdefined\insertfootercontent
+  \begin{beamercolorbox}[vmode]{headline}
+    \begin{beamercolorbox}[wd=\paperwidth,colsep=0.25ex]{headline rule}\end{beamercolorbox}
+    \vspace{0.6cm}
+    \hspace{\sepwidth}
+    \usebeamerfont{footline}
+    \centering
+    \insertfootercontent
+    \hspace{\sepwidth}
+    \vspace*{2.8cm}
+  \end{beamercolorbox}
+  \else\fi
+}
+
+% ====================
+% Lengths
+% ====================
+
+% with N columns:  (N+1)*\sepwidth + N*\colwidth = \paperwidth
+% \sepwidth = 2.8cm > 1in, so outer margins satisfy AGU rule
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.3\paperwidth}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+\newcommand{\placeholder}[2]{\fbox{\parbox[c][#2][c]{#1}{\centering\Large figure}}}
+
+% ====================
+% Title
+% ====================
+
+\title{When a glacier evolves by Stokes flow, is it minimizing something?}
+\author{Ed Bueler}
+\institute{University of Alaska Fairbanks}
+
+% ====================
+% Footer (optional)
+% ====================
+
+% logos in lower corners, on the blue footer band (so use white/reversed versions);
+% drop files into logos/ ; a placeholder box shows until they exist
+\newcommand{\footerlogo}[1]{%
+  \IfFileExists{#1}{\includegraphics[height=4cm]{#1}}%
+    {\fcolorbox{white}{uafblue}{\parbox[c][3.6cm][c]{11cm}{\centering\color{white}\texttt{#1}}}}}
+
+\footercontent{
+  \raisebox{\dimexpr-0.5\height+0.5ex}{\footerlogo{logos/uaf-white.pdf}} \hfill
+  C021: Modeling of the Cryosphere: Glaciers and Ice Sheets \hfill
+  \raisebox{\dimexpr-0.5\height+0.5ex}{\footerlogo{logos/agu26-white.png}}}
+
+% ====================
+% Body
+% ====================
+
+\begin{document}
+\begin{frame}[t]
+\vspace{1cm}
+\begin{columns}[t]
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Stokes is a minimization}
+    Velocity and pressure in the Stokes stress balance minimize an
+    incompressibility-constrained functional.
+    \[ \text{(objective here)} \]
+  \end{block}
+
+  \begin{block}{The coupled problem}
+    Couple Stokes to the free-surface (kinematical) equation, subject to $H\ge 0$.
+    \begin{center}
+    \includegraphics[width=0.9\linewidth]{stokesdomain.pdf}
+    \end{center}
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{exampleblock}{Main result: approximate coercivity}
+    Statement here.
+    \begin{center}
+    \placeholder{0.9\linewidth}{18cm}
+    \end{center}
+  \end{exampleblock}
+
+  \begin{block}{Numerical evidence}
+    \begin{center}
+    \placeholder{0.9\linewidth}{14cm}
+    \end{center}
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Why it matters}
+    \begin{itemize}
+    \item inequality- and algebraically-constrained; no existing theory
+    \item coercivity is a foothold for non-shallow well-posedness
+    \item performant FE solvers based only on physics
+    \end{itemize}
+  \end{block}
+
+  \begin{alertblock}{Conclusions}
+    \begin{itemize}
+    \item \dots
+    \end{itemize}
+  \end{alertblock}
+
+  \begin{block}{References}
+    \small
+    \begin{itemize}
+    \item[{[1]}] E.~Bueler, Surface elevation errors in finite element Stokes models
+      for glacier evolution, \href{https://arxiv.org/abs/2408.06470}{arXiv:2408.06470}, 2025.
+    \item[{[2]}] G.~Jouvet and E.~Bueler, Steady, shallow ice sheets as obstacle problems:
+      well-posedness and finite element approximation,
+      \emph{SIAM J.~Appl.~Math.} 72(4), 1292--1314, 2012.
+    \end{itemize}
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+\end{columns}
+\end{frame}
+\end{document}
