@@ -132,7 +132,7 @@
     \begin{minipage}[c]{0.4\linewidth}
       \large
       \begin{itemize}
-      \item $a(x)$ surface mass balance \hfill {\small $\leftarrow$ \emph{data}}
+      \item $a(x)$ \emph{steady} surface mass balance \hfill {\small $\leftarrow$ \emph{data}}
       \item $b(x)$ bedrock topography \hfill {\small $\leftarrow$ \emph{data}}
       \item $s(x)$ surface elevation \hfill {\small $\leftarrow$ \emph{solution}}
 
@@ -147,6 +147,9 @@
           \item[] {\normalsize definition: $\Lambda(s) = \left\{(x,z)\,:\,b(x) < z < s(x)\right\}$}
           \end{itemize}
       \end{itemize}
+
+\bigskip
+The coupled, steady surface-Stokes model solves for the ice flow velocity, the glacier geometry, and the extent of glaciation simultaneously.
     \end{minipage}
   \end{block}
 
@@ -165,7 +168,7 @@
     (s-b) \left(-\bu|_s \cdot \bn_s - a\right) &= 0 && \\
     -\Div\left(2\nu(D\bu)D\bu\right)+\grad p &= \rhoi\bg && \text{\normalsize stress balance in $\Lambda(s)$} \\
     \Div\bu &= 0 && \text{\normalsize incompressible in $\Lambda(s)$} \\
-    \left(2\nu(D\bu)D\bu-pI\right) \hat\bn &= \bzero && \text{\normalsize stress-free on $\Gamma_s \subset \partial\Lambda(s)$} \\
+    \left(2\nu(D\bu)D\bu-pI\right) \bn_s &= \bzero && \text{\normalsize stress-free on $\Gamma_s \subset \partial\Lambda(s)$} \\
     \phi(\bu,D\bu,p) &= 0 && \text{\normalsize sliding law on $\Gamma_b \subset \partial\Lambda(s)$}
     \end{align*}
 
@@ -175,8 +178,10 @@
     \begin{itemize}
     \item $\displaystyle \bn_s = \Big<-\frac{\partial s}{\partial x_1},-\frac{\partial s}{\partial x_2},1\Big>$ is upward normal to surface $z=s(x)$
     \item $\bu|_s(x) = \bu(x,s(x))$ is surface trace of Stokes velocity on $\Gamma_s \subset \partial\Lambda(s)$
+
+\medskip
         \begin{itemize}
-        \item[$\circ$] $\bu|_s(x) = \bzero$ where $s(x)=b(x)$ (ice free)
+        \item[{\tiny $\square$}] $\bu|_s(x) = \bzero$ where $s(x)=b(x)$ (ice free)
         \end{itemize}
     \item $\nu(D\bu) = \nu_0 |D\bu|^{p-2}$ is effective viscosity ($p=4/3$ if $n=3$)
     \end{itemize}
@@ -215,6 +220,27 @@ for thickness $\eta_0>0$ and $0<\eps\ll 1$, and $\Gamma = A_0 (\rho_i g)^3/5$ ($
 for all $\sigma,s\in\cK$.
   \end{exampleblock}
 
+  \begin{block}{Un-regularized operator $F$ is \underline{not} coercive}
+
+    \textbf{Observation}.  Consider continuous $b$ \emph{with strict local minima}.  There is a steady climate $a(x)$ giving
+    multiple steady solutions $s(x)$.
+
+    \begin{itemize}
+    \item need $a=0$ over the dips
+    \item applies for any stress balance
+    \end{itemize}
+
+    \begin{center}
+    \includegraphics[width=0.45\linewidth]{figs/filled.pdf} \hspace{0.04\linewidth}
+    \includegraphics[width=0.45\linewidth]{figs/icefree.pdf}
+    \end{center}
+
+2 surfaces: $s_1$ fills basins with flat ice and $s_2=b$ is ice-free.  Now we have $F(s_1)=F(s_2)$ with $s_1\ne s_2$, so $F$ is not even strictly monotone.
+  \end{block}
+
+  \begin{block}{Guidance from the shallow ice approximation}
+  FIXME
+  \end{block}
 \end{column}
 
 \end{columns}
@@ -225,10 +251,16 @@ for all $\sigma,s\in\cK$.
 
 \begin{column}{\colwidth}
 
-  \begin{exampleblock}{Why it matters}
+  \begin{exampleblock}{Why the steady surface-Stokes problem is hard}
     \begin{itemize}
     \item inequality- and algebraically-constrained; no existing theory
+    \end{itemize}
+  \end{exampleblock}
+
+  \begin{exampleblock}{Why understanding it matters}
+    \begin{itemize}
     \item coercivity is a foothold for non-shallow well-posedness
+    \item properties of the surface operator $F(s)$ determine time-stepping stability
     \item performant FE solvers based only on physics
     \end{itemize}
   \end{exampleblock}
@@ -249,6 +281,9 @@ Compute coercivity ratios \, {\small $\displaystyle \rho(\sigma,s) = \frac{\left
     \includegraphics[width=0.456\linewidth]{figs/brough500mNOREG.png}
     \end{center}
 
+Note some ratios are negative (\emph{unregularized $F$ is not coercive}), but most cluster positive.
+
+\medskip
 But with regularized $F^\eps$ ($\eps=0.01$ and $\eta_0=500$ m):
 
     \begin{center}
