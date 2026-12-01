@@ -62,16 +62,22 @@
 % block with no title bar
 \newenvironment{untitledblock}{\par\usebeamerfont{block body}}{\par\vspace*{2ex}}
 
-\newcommand{\bu}{\mathbf{u}}
-\newcommand{\bn}{\mathbf{n}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cX}{\mathcal{X}}
+
 \newcommand{\bg}{\mathbf{g}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+
 \newcommand{\bzero}{\mathbf{0}}
 \newcommand{\rhoi}{\rho_{\text{i}}}
 \newcommand{\Div}{\nabla\cdot}
 \newcommand{\grad}{\nabla}
+\newcommand{\eps}{\epsilon}
 
 % vector field figures (tikz/*field.tex)
-\newcommand{\fieldscale}{3.6}
+\newcommand{\fieldscale}{3.0}
 \colorlet{fieldarrow}{uafblue}
 \colorlet{fieldcontour}{uafgold!80!black}
 \colorlet{fieldpoint}{black!70}
@@ -129,10 +135,18 @@
       \item $a(x)$ surface mass balance \hfill {\small $\leftarrow$ \emph{data}}
       \item $b(x)$ bedrock topography \hfill {\small $\leftarrow$ \emph{data}}
       \item $s(x)$ surface elevation \hfill {\small $\leftarrow$ \emph{solution}}
+
+\medskip
+          \begin{itemize}
+          \item[] {\normalsize subject to admissibility: $s(x) \ge b(x)$}
+          \end{itemize}
       \item $\Lambda(s)$ Stokes domain \hfill {\small $\leftarrow$ \emph{solution}}
+
+\medskip
+          \begin{itemize}
+          \item[] {\normalsize definition: $\Lambda(s) = \left\{(x,z)\,:\,b(x) < z < s(x)\right\}$}
+          \end{itemize}
       \end{itemize}
-      \[ \Lambda(s) = \left\{(x,z)\,:\,b(x) < z < s(x)\right\} \]
-      {\normalsize \[ \text{admissibility:} \quad s(x) \ge b(x) \] \par}
     \end{minipage}
   \end{block}
 
@@ -154,17 +168,33 @@
     \left(2\nu(D\bu)D\bu-pI\right) \hat\bn &= \bzero && \text{\normalsize stress-free on $\Gamma_s \subset \partial\Lambda(s)$} \\
     \phi(\bu,D\bu,p) &= 0 && \text{\normalsize sliding law on $\Gamma_b \subset \partial\Lambda(s)$}
     \end{align*}
-  \end{block}
 
-  \begin{block}{Definition: surface motion}
-    \[ F(s) = -\bu|_s \cdot \bn_s \]
+\normalsize
+\bigskip
     where
     \begin{itemize}
-    \item $\displaystyle \bn_s = \left<-\frac{\partial s}{\partial x_1},-\frac{\partial s}{\partial x_2},1\right>$
-      is the upward normal to the surface $z=s(x)$
-    \item $\bu|_s(x) = \bu(x,s(x))$ is the surface trace of the Stokes velocity $\bu$ on $\Lambda(s)$
-    \item $\bu|_s(x) = \bzero$ where $s(x)=b(x)$ (ice free)
+    \item $\displaystyle \bn_s = \Big<-\frac{\partial s}{\partial x_1},-\frac{\partial s}{\partial x_2},1\Big>$ is upward normal to surface $z=s(x)$
+    \item $\bu|_s(x) = \bu(x,s(x))$ is surface trace of Stokes velocity on $\Gamma_s \subset \partial\Lambda(s)$
+        \begin{itemize}
+        \item[$\circ$] $\bu|_s(x) = \bzero$ where $s(x)=b(x)$ (ice free)
+        \end{itemize}
+    \item $\nu(D\bu) = \nu_0 |D\bu|^{p-2}$ is effective viscosity ($p=4/3$ if $n=3$)
     \end{itemize}
+  \end{block}
+
+  \begin{block}{Definition: weak surface motion}
+    \[ F(s)[w] = - \int_\Omega (\bu|_s \cdot \bn_s) w\,dx \]
+
+as an operator from the surface elevation function $s$ to the motion term in the \emph{surface kinematical equation} \, $-\bu|_s \cdot \bn_s = a$.
+  \end{block}
+
+  \begin{block}{Weak-form steady surface-Stokes model}
+\begin{align*}
+F(s)[\sigma-s] - \int_\Omega a (\sigma - s)\,dx &\ge 0 & &\forall \text{ test surfaces } \sigma \\
+G_{\Lambda(s)}(\bu,p)[\bv,q] &= 0 &&\forall \text{ test velocities $\bv$, pressures $q$}
+\end{align*}
+
+This is a \emph{variational inequality} coupled to the usual Stokes weak form.
   \end{block}
 
 \end{column}
@@ -173,18 +203,17 @@
 
 \begin{column}{\colwidth}
 
-  \begin{exampleblock}{Main result: approximate coercivity}
-    Statement here.
-    \begin{center}
-    \placeholder{0.9\linewidth}{18cm}
-    \end{center}
-  \end{exampleblock}
+  \begin{exampleblock}{Conjecture: $F$ is coercive if regularized}
+    \large
+    Regularize with a bit of SIA-type diffusion ($4$-Laplacian):
+    \[ F^\eps(s)[w] = (1-\eps)\,F(s)[w] + \eps\,\Gamma \eta_0^5\, \int_\Omega |\grad s|^2\grad s\cdot \grad w\,dx \]
+for thickness $\eta_0>0$ and $0<\eps\ll 1$, and $\Gamma = A_0 (\rho_i g)^3/5$ ($n=3$).  This operator acts on admissible surfaces
+    \[ \cK = \{\sigma \ge b\} \subset \cX = W^{1,4}(\Omega). \]
 
-  \begin{block}{Numerical evidence}
-    \begin{center}
-    \placeholder{0.9\linewidth}{14cm}
-    \end{center}
-  \end{block}
+    \textbf{Conjecture}.  $F^\eps$ is \emph{$4$-coercive}.  That is, for some $\eps>0$ and $\eta_0>0$ there is $\alpha>0$ so that
+    \[ \left(F^\eps(\sigma)-F^\eps(s)\right)[\sigma-s] \ge \alpha\|\sigma-s\|_\cX^4 \]
+for all $\sigma,s\in\cK$.
+  \end{exampleblock}
 
 \end{column}
 
@@ -196,25 +225,43 @@
 
 \begin{column}{\colwidth}
 
-  \begin{block}{Why it matters}
+  \begin{exampleblock}{Why it matters}
     \begin{itemize}
     \item inequality- and algebraically-constrained; no existing theory
     \item coercivity is a foothold for non-shallow well-posedness
     \item performant FE solvers based only on physics
     \end{itemize}
-  \end{block}
+  \end{exampleblock}
 
-  \begin{alertblock}{Conclusions}
-    \begin{itemize}
-    \item \dots
-    \end{itemize}
-  \end{alertblock}
+  \begin{block}{Numerical evidence}
+  
+For a variety of surfaces, on both flat and rough bed topography:
+
+    \begin{center}
+    \includegraphics[width=0.384\linewidth]{figs/snapsflat.png} \hspace{0.04\linewidth}
+    \includegraphics[width=0.384\linewidth]{figs/snapsrough.png}
+    \end{center}
+
+Compute coercivity ratios \, {\small $\displaystyle \rho(\sigma,s) = \frac{\left(F(\sigma)-F(s)\right)[\sigma-s]}{\|\sigma - s\|_{\cX}^4}$} \, and histogram them:
+
+    \begin{center}
+    \includegraphics[width=0.456\linewidth]{figs/bflat500mNOREG.png} \hspace{0.04\linewidth}
+    \includegraphics[width=0.456\linewidth]{figs/brough500mNOREG.png}
+    \end{center}
+
+But with regularized $F^\eps$ ($\eps=0.01$ and $\eta_0=500$ m):
+
+    \begin{center}
+    \includegraphics[width=0.456\linewidth]{figs/bflat500mREG.png} \hspace{0.04\linewidth}
+    \includegraphics[width=0.456\linewidth]{figs/brough500mREG.png}
+    \end{center}
+  \end{block}
 
   \begin{block}{References}
     \small
     \begin{itemize}
     \item[{[1]}] E.~Bueler, Surface elevation errors in finite element Stokes models
-      for glacier evolution, \href{https://arxiv.org/abs/2408.06470}{arXiv:2408.06470}, 2025.
+      for glacier evolution, \href{https://arxiv.org/abs/2408.06470}{arXiv:2408.06470v4}, 2026.
     \item[{[2]}] G.~Jouvet and E.~Bueler, Steady, shallow ice sheets as obstacle problems:
       well-posedness and finite element approximation,
       \emph{SIAM J.~Appl.~Math.} 72(4), 1292--1314, 2012.
@@ -223,9 +270,7 @@
 
   \begin{block}{$^*$Apology}
     \small
-    This poster was submitted as ``When a glacier evolves by Stokes flow,
-    is it minimizing something?''  It turned out that the steady-state
-    story is the one to tell.
+    Retitled from ``When a glacier evolves by Stokes flow, is it minimizing something?''  The steady-state story is the one I wanted to tell.
   \end{block}
 
 \end{column}
