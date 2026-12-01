@@ -1,0 +1,26 @@
+% poster version of ~/repos/icl26/talk4/tikz/gradfield.tex
+% F = grad J for strictly-convex J(z) = (1/2) (z-c)^T S (z-c),
+% S = [[1, 0.4], [0.4, 0.5]] (symmetric positive-definite);
+% the unconstrained minimizer c = (0.2,-2.75) lies below the bottom wall
+% y = -2.25, so the constrained minimizer is on that wall at
+% x = cx - 0.4 (wally - cy) = 0, where the contour J = J* = 0.0425 is tangent
+% compare: tikz/generalfield.tex has same symmetric part plus a rotation
+\begin{tikzpicture}[scale=\fieldscale]
+  \def\wallx{-2.25} \def\wally{-2.25} \def\solx{0}
+  \def\cx{0.2} \def\cy{-2.75}
+  \begin{scope}
+    \clip (\wallx,\wally) rectangle (2.6,2.6);
+    \foreach \c in {0.0425,0.5,1.5,3,5,7.5,10.5,14}
+      \draw[fieldcontour, line width=2.4pt] plot[domain=0:360, samples=120, smooth cycle]
+        ({\cx + sqrt(2*\c/(cos(\x)^2 + 0.8*cos(\x)*sin(\x) + 0.5*sin(\x)^2))*cos(\x)},
+         {\cy + sqrt(2*\c/(cos(\x)^2 + 0.8*cos(\x)*sin(\x) + 0.5*sin(\x)^2))*sin(\x)});
+  \end{scope}
+  \foreach \x in {-2,-1.5,...,2}
+    \foreach \y in {-2,-1.5,...,2} {
+      \pgfmathsetmacro{\fx}{(\x-\cx) + 0.4*(\y-\cy)}
+      \pgfmathsetmacro{\fy}{0.4*(\x-\cx) + 0.5*(\y-\cy)}
+      \draw[-{Stealth[length=5.6mm,width=4mm]}, line width=2pt, fieldarrow] (\x,\y) -- ++({0.1*\fx},{0.1*\fy});
+    }
+  \input{tikz/walls.tex}
+  \node at (0,-2.95) {\Large notional: $F=\nabla J$};
+\end{tikzpicture}

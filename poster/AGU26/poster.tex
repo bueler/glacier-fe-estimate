@@ -13,6 +13,8 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{anyfontsize}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
 \graphicspath{{../../paper/genfigs/}{../../paper/figs/}{../../py/}}
 
 % body text: Lato Regular (Gemini default is Lato Light, which reads as grey)
@@ -24,7 +26,7 @@
 ]
 
 % footer: compact blue band running to the bottom edge;
-% bottom padding keeps logos > 1in from edge (AGU rule)
+% bottom padding matches top padding
 \setbeamertemplate{footline}{
   \ifdefined\insertfootercontent
   \begin{beamercolorbox}[vmode]{headline}
@@ -35,7 +37,7 @@
     \centering
     \insertfootercontent
     \hspace{\sepwidth}
-    \vspace*{2.8cm}
+    \vspace*{0.6cm}
   \end{beamercolorbox}
   \else\fi
 }
@@ -53,13 +55,34 @@
 
 \newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
 
+% first two columns plus the separator between them
+\newlength{\widecolwidth}
+\setlength{\widecolwidth}{\dimexpr2\colwidth+\sepwidth\relax}
+
+% block with no title bar
+\newenvironment{untitledblock}{\par\usebeamerfont{block body}}{\par\vspace*{2ex}}
+
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bg}{\mathbf{g}}
+\newcommand{\bzero}{\mathbf{0}}
+\newcommand{\rhoi}{\rho_{\text{i}}}
+\newcommand{\Div}{\nabla\cdot}
+\newcommand{\grad}{\nabla}
+
+% vector field figures (tikz/*field.tex)
+\newcommand{\fieldscale}{3.6}
+\colorlet{fieldarrow}{uafblue}
+\colorlet{fieldcontour}{uafgold!80!black}
+\colorlet{fieldpoint}{black!70}
+
 \newcommand{\placeholder}[2]{\fbox{\parbox[c][#2][c]{#1}{\centering\Large figure}}}
 
 % ====================
 % Title
 % ====================
 
-\title{When a glacier evolves by Stokes flow, is it minimizing something?}
+\title{Is a steady Stokes-flow glacier minimizing something?\texorpdfstring{$^*$}{}}
 \author{Ed Bueler}
 \institute{University of Alaska Fairbanks}
 
@@ -88,19 +111,60 @@
 \begin{columns}[t]
 \separatorcolumn
 
-\begin{column}{\colwidth}
+\begin{column}{\widecolwidth}
 
-  \begin{block}{Stokes is a minimization}
-    Velocity and pressure in the Stokes stress balance minimize an
-    incompressibility-constrained functional.
-    \[ \text{(objective here)} \]
-  \end{block}
+  \begin{untitledblock}
+    \centering
+    \input{tikz/generalfield.tex} \hspace{6.4cm} \input{tikz/gradfield.tex}
+  \end{untitledblock}
 
   \begin{block}{The coupled problem}
-    Couple Stokes to the free-surface (kinematical) equation, subject to $H\ge 0$.
-    \begin{center}
-    \includegraphics[width=0.9\linewidth]{stokesdomain.pdf}
-    \end{center}
+    \begin{minipage}[c]{0.6\linewidth}
+      \centering
+      \includegraphics[width=0.72\linewidth]{figs/stokesdomain-steady.pdf}
+    \end{minipage}%
+    \begin{minipage}[c]{0.4\linewidth}
+      \large
+      \begin{itemize}
+      \item $a(x)$ surface mass balance \hfill {\small $\leftarrow$ \emph{data}}
+      \item $b(x)$ bedrock topography \hfill {\small $\leftarrow$ \emph{data}}
+      \item $s(x)$ surface elevation \hfill {\small $\leftarrow$ \emph{solution}}
+      \item $\Lambda(s)$ Stokes domain \hfill {\small $\leftarrow$ \emph{solution}}
+      \end{itemize}
+      \[ \Lambda(s) = \left\{(x,z)\,:\,b(x) < z < s(x)\right\} \]
+      {\normalsize \[ \text{admissibility:} \quad s(x) \ge b(x) \] \par}
+    \end{minipage}
+  \end{block}
+
+\begin{columns}[t,totalwidth=\linewidth]
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Steady surface-Stokes model}
+    \large
+    \begin{align*}
+    s - b &\ge 0 && \\
+    -\bu|_s \cdot \bn_s - a &\ge 0 && \smash{\left.\begin{array}{@{}c@{}}
+        \vphantom{X} \\[\jot] \vphantom{X} \\[\jot] \vphantom{X}
+      \end{array}\right\}
+      \parbox[c]{11cm}{\normalsize\raggedright complementarity problem over $\Omega$}} \\
+    (s-b) \left(-\bu|_s \cdot \bn_s - a\right) &= 0 && \\
+    -\Div\left(2\nu(D\bu)D\bu\right)+\grad p &= \rhoi\bg && \text{\normalsize stress balance in $\Lambda(s)$} \\
+    \Div\bu &= 0 && \text{\normalsize incompressible in $\Lambda(s)$} \\
+    \left(2\nu(D\bu)D\bu-pI\right) \hat\bn &= \bzero && \text{\normalsize stress-free on $\Gamma_s \subset \partial\Lambda(s)$} \\
+    \phi(\bu,D\bu,p) &= 0 && \text{\normalsize sliding law on $\Gamma_b \subset \partial\Lambda(s)$}
+    \end{align*}
+  \end{block}
+
+  \begin{block}{Definition: surface motion}
+    \[ F(s) = -\bu|_s \cdot \bn_s \]
+    where
+    \begin{itemize}
+    \item $\displaystyle \bn_s = \left<-\frac{\partial s}{\partial x_1},-\frac{\partial s}{\partial x_2},1\right>$
+      is the upward normal to the surface $z=s(x)$
+    \item $\bu|_s(x) = \bu(x,s(x))$ is the surface trace of the Stokes velocity $\bu$ on $\Lambda(s)$
+    \item $\bu|_s(x) = \bzero$ where $s(x)=b(x)$ (ice free)
+    \end{itemize}
   \end{block}
 
 \end{column}
@@ -121,6 +185,10 @@
     \placeholder{0.9\linewidth}{14cm}
     \end{center}
   \end{block}
+
+\end{column}
+
+\end{columns}
 
 \end{column}
 
@@ -151,6 +219,13 @@
       well-posedness and finite element approximation,
       \emph{SIAM J.~Appl.~Math.} 72(4), 1292--1314, 2012.
     \end{itemize}
+  \end{block}
+
+  \begin{block}{$^*$Apology}
+    \small
+    This poster was submitted as ``When a glacier evolves by Stokes flow,
+    is it minimizing something?''  It turned out that the steady-state
+    story is the one to tell.
   \end{block}
 
 \end{column}

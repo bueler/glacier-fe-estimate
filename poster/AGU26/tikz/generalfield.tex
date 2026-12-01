@@ -1,0 +1,19 @@
+% poster version of ~/repos/icl26/talk4/tikz/generalfield.tex
+% general (non-gradient) F(z) = A (z - c) with A = S + R where
+% S = [[1, 0.4], [0.4, 0.5]] (same as tikz/gradfield.tex) and R = [[0, -0.8], [0.8, 0]];
+% F is strictly-monotone (symmetric part S) but curl F != 0 so F is not grad J;
+% the zero c = (-0.2,-2.75) lies below the bottom wall y = -2.25, so the
+% constrained (VI) solution is on that wall at x = cx + 0.4 (wally - cy) = 0,
+% where F = (0, 0.98 (wally - cy)) points into the admissible set
+\begin{tikzpicture}[scale=\fieldscale]
+  \def\wallx{-2.25} \def\wally{-2.25} \def\solx{0}
+  \def\cx{-0.2} \def\cy{-2.75}
+  \foreach \x in {-2,-1.5,...,2}
+    \foreach \y in {-2,-1.5,...,2} {
+      \pgfmathsetmacro{\fx}{(\x-\cx) - 0.4*(\y-\cy)}
+      \pgfmathsetmacro{\fy}{1.2*(\x-\cx) + 0.5*(\y-\cy)}
+      \draw[-{Stealth[length=5.6mm,width=4mm]}, line width=2pt, fieldarrow] (\x,\y) -- ++({0.1*\fx},{0.1*\fy});
+    }
+  \input{tikz/walls.tex}
+  \node at (0,-2.95) {\Large actual: general $F$};
+\end{tikzpicture}

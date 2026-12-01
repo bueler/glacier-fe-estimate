@@ -1,0 +1,10 @@
+% walls (constraint) on left and bottom of the field plots, plus the
+% constrained solution point on the bottom wall; used by tikz/*field.tex
+% expects \wallx, \wally, \solx set in the caller
+\fill[pattern=north east lines, pattern color=black!60]
+  (\wallx-0.25,\wally-0.25) rectangle (2.6,\wally);
+\fill[pattern=north east lines, pattern color=black!60]
+  (\wallx-0.25,\wally) rectangle (\wallx,2.6);
+\draw[line width=3.2pt, black] (\wallx,2.6) -- (\wallx,\wally) -- (2.6,\wally);
+\fill[fieldpoint] (\solx,\wally) circle (2.5pt);
+\node[above right, text=fieldpoint, inner sep=3pt, xshift=4mm, yshift=4mm] at (\solx,\wally) {\huge $s$};
