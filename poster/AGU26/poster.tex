@@ -55,6 +55,25 @@
 
 \newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
 
+% histogram PNGs: axes span x in [-23.5,-17.5] at fractions [0.0697,0.996] of
+% image width; the matplotlib x-label sits at x in [0.438,0.628], y in [0,0.04]
+% \histrelabel{width}{file}{new xlabel}{extra tikz}: cover old xlabel, write new
+\newcommand{\histrelabel}[4]{%
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (img) {\includegraphics[width=#1]{#2}};
+    \begin{scope}[x={(img.south east)},y={(img.north west)}]
+      \fill[fadedyellow] (0.42,-0.01) rectangle (0.65,0.045);
+      \node[anchor=south,inner sep=0] at (0.533,0.0)
+        {\resizebox*{!}{\dimexpr #1*36/1000\relax}{\strut log10 #3 ratios}};
+      #4
+    \end{scope}
+  \end{tikzpicture}}
+% same plus vertical grey line at log10 = -21 (x fraction 0.456)
+\newcommand{\alphahist}[3]{%
+  \histrelabel{#1}{#2}{#3}{%
+      \draw[black!50,line width=6pt] (0.456,0.124) -- (0.456,1.05);
+      \node[black!90,rotate=90,anchor=south] at (0.452,0.559) {$\alpha = 10^{-21}$\textcolor{black!50}{?}};}}
+
 % first two columns plus the separator between them
 \newlength{\widecolwidth}
 \setlength{\widecolwidth}{\dimexpr2\colwidth+\sepwidth\relax}
@@ -77,7 +96,7 @@
 \newcommand{\eps}{\epsilon}
 
 % vector field figures (tikz/*field.tex)
-\newcommand{\fieldscale}{3.0}
+\newcommand{\fieldscale}{2.5}
 \colorlet{fieldarrow}{uafblue}
 \colorlet{fieldcontour}{uafgold!80!black}
 \colorlet{fieldpoint}{black!70}
@@ -104,7 +123,7 @@
 
 \footercontent{
   \raisebox{\dimexpr-0.5\height+0.5ex}{\footerlogo{logos/uaf-white.pdf}} \hfill
-  C021: Modeling of the Cryosphere: Glaciers and Ice Sheets \hfill
+  Poster C43D-0691: Modeling of the Cryosphere: Glaciers and Ice Sheets \hfill
   \raisebox{\dimexpr-0.5\height+0.5ex}{\footerlogo{logos/agu26-white.png}}}
 
 % ====================
@@ -120,8 +139,18 @@
 \begin{column}{\widecolwidth}
 
   \begin{untitledblock}
-    \centering
-    \input{tikz/generalfield.tex} \hspace{6.4cm} \input{tikz/gradfield.tex}
+{\large\tikz[remember picture,overlay]\coordinate (qrtop) at (0,0.8em);Which is the correct $\infty$-dimensional picture of solving for a steady glacier surface $s$?}
+
+\vspace{12mm}
+
+    \noindent\hspace*{4.5cm}\input{tikz/gradfield.tex} \hspace{3cm} \input{tikz/generalfield.tex}%
+    % QR code in top-right corner of this block: right edge of line, top of question
+    \hfill\begin{tikzpicture}[remember picture,overlay]
+      \coordinate (qrright) at (0,0);
+      \node[anchor=north east,align=center,inner sep=0] at (qrright |- qrtop)
+        {\includegraphics[width=7cm]{figs/qrpreprint.png} \\[3mm]
+         {\normalsize link to preprint [1]}};
+    \end{tikzpicture}
   \end{untitledblock}
 
   \begin{block}{The coupled problem}
@@ -149,7 +178,7 @@
       \end{itemize}
 
 \bigskip
-The coupled, steady surface-Stokes model solves for the ice flow velocity, the glacier geometry, and the extent of glaciation simultaneously.
+The coupled, steady surface-Stokes model solves for the ice flow velocity and pressure over $\Lambda(s)$, and for the glacier geometry $s$.
     \end{minipage}
   \end{block}
 
@@ -187,10 +216,10 @@ The coupled, steady surface-Stokes model solves for the ice flow velocity, the g
     \end{itemize}
   \end{block}
 
-  \begin{block}{Definition: weak surface motion}
+  \begin{block}{Definition: weak surface motion operator [1]}
     \[ F(s)[w] = - \int_\Omega (\bu|_s \cdot \bn_s) w\,dx \]
 
-as an operator from the surface elevation function $s$ to the motion term in the \emph{surface kinematical equation} \, $-\bu|_s \cdot \bn_s = a$.
+Input: a surface elevation function $s$.  Output: the motion term in the (steady) \emph{surface kinematical equation} $-\bu|_s \cdot \bn_s = a$, \, where $\bu|_s$ is the surface velocity from Stokes.
   \end{block}
 
   \begin{block}{Weak-form steady surface-Stokes model}
@@ -199,7 +228,7 @@ F(s)[\sigma-s] - \int_\Omega a (\sigma - s)\,dx &\ge 0 & &\forall \text{ test su
 G_{\Lambda(s)}(\bu,p)[\bv,q] &= 0 &&\forall \text{ test velocities $\bv$, pressures $q$}
 \end{align*}
 
-This is a \emph{variational inequality} coupled to the usual Stokes weak form.
+Solve a \emph{variational inequality} for $s$, simultaneously with the usual Stokes weak form $G_{\Lambda(s)}$ for $\bu,p$.
   \end{block}
 
 \end{column}
@@ -208,39 +237,37 @@ This is a \emph{variational inequality} coupled to the usual Stokes weak form.
 
 \begin{column}{\colwidth}
 
-  \begin{exampleblock}{Conjecture: $F$ is coercive if regularized}
-    \large
-    Regularize with a bit of SIA-type diffusion ($4$-Laplacian):
-    \[ F^\eps(s)[w] = (1-\eps)\,F(s)[w] + \eps\,\Gamma \eta_0^5\, \int_\Omega |\grad s|^2\grad s\cdot \grad w\,dx \]
-for thickness $\eta_0>0$ and $0<\eps\ll 1$, and $\Gamma = A_0 (\rho_i g)^3/5$ ($n=3$).  This operator acts on admissible surfaces
-    \[ \cK = \{\sigma \ge b\} \subset \cX = W^{1,4}(\Omega). \]
+  \begin{block}{Guidance from the shallow ice approximation (SIA)}
+Suppose $n=3$.  In the SIA the surface motion is a differential operator:
+	$$F_{\text{SIA}}(s)[w] = \Gamma \int_\Omega (s-b)^5 |\grad s|^2\grad s\cdot \grad w\,dx$$
+Solutions $s$ exist to the steady SIA problem on any bed [2], and this operator is $4$-coercive on a flat bed under transformation $u = s^{8/3}$.
+  \end{block}
 
-    \textbf{Conjecture}.  $F^\eps$ is \emph{$4$-coercive}.  That is, for some $\eps>0$ and $\eta_0>0$ there is $\alpha>0$ so that
+  \begin{block}{Regularized surface motion operator}
+    Regularize with a bit of SIA-type diffusion:
+    \[ F^\eps(s)[w] = (1-\eps)\,F(s)[w] + \eps\,\Gamma \eta_0^5\, \int_\Omega |\grad s|^2\grad s\cdot \grad w\,dx \]
+for thickness $\eta_0>0$ and $0<\eps\ll 1$, and $\Gamma = A_0 (\rho_i g)^3/5$ ($n=3$).
+  \end{block}
+
+  \begin{exampleblock}{Conjecture: Regularized surface motion is coercive}
+    \large
+    \textbf{Conjecture} [1].  On admissible surfaces $\cK = \{\sigma \ge b\} \subset \cX = W^{1,4}(\Omega)$, $F^\eps$ is \emph{$4$-coercive}.  That is, for some $\eps>0$ and $\eta_0>0$ there is $\alpha>0$ so that
     \[ \left(F^\eps(\sigma)-F^\eps(s)\right)[\sigma-s] \ge \alpha\|\sigma-s\|_\cX^4 \]
 for all $\sigma,s\in\cK$.
   \end{exampleblock}
 
-  \begin{block}{Un-regularized operator $F$ is \underline{not} coercive}
+  \begin{block}{Un-regularized operator $F$ is not coercive}
 
-    \textbf{Observation}.  Consider continuous $b$ \emph{with strict local minima}.  There is a steady climate $a(x)$ giving
-    multiple steady solutions $s(x)$.
-
-    \begin{itemize}
-    \item need $a=0$ over the dips
-    \item applies for any stress balance
-    \end{itemize}
+    \textbf{Observation} [1].  Consider continuous $b$ \emph{with strict local minima}.  There is a steady climate $a(x)$, with $a=0$ over the dips, giving multiple steady solutions $s(x)$.  This applies for any stress balance.
 
     \begin{center}
     \includegraphics[width=0.45\linewidth]{figs/filled.pdf} \hspace{0.04\linewidth}
     \includegraphics[width=0.45\linewidth]{figs/icefree.pdf}
     \end{center}
 
-2 surfaces: $s_1$ fills basins with flat ice and $s_2=b$ is ice-free.  Now we have $F(s_1)=F(s_2)$ with $s_1\ne s_2$, so $F$ is not even strictly monotone.
+Surfaces: $s_1$ fills basins with flat ice and $s_2=b$ is ice-free.  Now we have $F(s_1)=F(s_2)=0$ with $s_1\ne s_2$, so $F$ is not even strictly monotone.
   \end{block}
 
-  \begin{block}{Guidance from the shallow ice approximation}
-  FIXME
-  \end{block}
 \end{column}
 
 \end{columns}
@@ -251,19 +278,11 @@ for all $\sigma,s\in\cK$.
 
 \begin{column}{\colwidth}
 
-  \begin{exampleblock}{Why the steady surface-Stokes problem is hard}
-    \begin{itemize}
-    \item inequality- and algebraically-constrained; no existing theory
-    \end{itemize}
-  \end{exampleblock}
-
-  \begin{exampleblock}{Why understanding it matters}
-    \begin{itemize}
-    \item coercivity is a foothold for non-shallow well-posedness
-    \item properties of the surface operator $F(s)$ determine time-stepping stability
-    \item performant FE solvers based only on physics
-    \end{itemize}
-  \end{exampleblock}
+  \begin{block}{If glacier geometry was convex optimization}
+  If $s$ minimized an objective function $J$, and if $J$ were strictly convex, then $F=\grad J$ would be a \emph{strictly monotone operator}: for all surface pairs $\sigma \ne s$,
+  
+  $$\left(F(\sigma)-F(s)\right)[\sigma-s] > 0$$
+  \end{block}
 
   \begin{block}{Numerical evidence}
   
@@ -277,35 +296,51 @@ For a variety of surfaces, on both flat and rough bed topography:
 Compute coercivity ratios \, {\small $\displaystyle \rho(\sigma,s) = \frac{\left(F(\sigma)-F(s)\right)[\sigma-s]}{\|\sigma - s\|_{\cX}^4}$} \, and histogram them:
 
     \begin{center}
-    \includegraphics[width=0.456\linewidth]{figs/bflat500mNOREG.png} \hspace{0.04\linewidth}
-    \includegraphics[width=0.456\linewidth]{figs/brough500mNOREG.png}
+    \histrelabel{0.456\linewidth}{figs/bflat500mNOREG.png}{$F$}{} \hspace{0.04\linewidth}
+    \histrelabel{0.456\linewidth}{figs/brough500mNOREG.png}{$F$}{}
     \end{center}
 
 Note some ratios are negative (\emph{unregularized $F$ is not coercive}), but most cluster positive.
 
 \medskip
-But with regularized $F^\eps$ ($\eps=0.01$ and $\eta_0=500$ m):
+Slightly regularized (\alert{$\eps=0.01$} and $\eta_0=500$ m), $F^\eps$ looks coercive:
 
     \begin{center}
-    \includegraphics[width=0.456\linewidth]{figs/bflat500mREG.png} \hspace{0.04\linewidth}
-    \includegraphics[width=0.456\linewidth]{figs/brough500mREG.png}
+    \alphahist{0.456\linewidth}{figs/bflat500mREG.png}{$F^\eps$} \hspace{0.04\linewidth}
+    \alphahist{0.456\linewidth}{figs/brough500mREG.png}{$F^\eps$}
     \end{center}
   \end{block}
 
-  \begin{block}{References}
-    \small
+  \begin{exampleblock}{No, not literally minimizing}
     \begin{itemize}
-    \item[{[1]}] E.~Bueler, Surface elevation errors in finite element Stokes models
-      for glacier evolution, \href{https://arxiv.org/abs/2408.06470}{arXiv:2408.06470v4}, 2026.
-    \item[{[2]}] G.~Jouvet and E.~Bueler, Steady, shallow ice sheets as obstacle problems:
+    \item The glacier geometry problem is inequality-constrained, like certain optimization problems.
+    \item I conjecture that solving for steady glacier geometry, with slight-regularization in a Stokes model, acts like convex minimization.
+    \end{itemize}
+  \end{exampleblock}
+
+  \begin{exampleblock}{Why does understanding this matter?}
+    \begin{itemize}
+    \item Coercivity is a foothold for non-shallow well-posedness, for finding steady $s$, or for implicit time stepping for $s$.
+    \item Properties of the surface operator $F(s)=-\bu|_s\cdot \bn_s$ determine time-stepping stability.  (There is a new $L^2$ bound [3].)
+    \item We want \emph{performant finite element solvers based on Stokes physics}.
+    \end{itemize}
+  \end{exampleblock}
+
+  \begin{block}{References}
+    \footnotesize
+    \begin{itemize}
+    \item[{\small [1]}] E.~Bueler, Surface elevation errors in finite element Stokes models
+      for glacier evolution, arXiv:2408.06470v4, 2026.
+    \item[{\small [2]}] G.~Jouvet \& E.~Bueler, Steady, shallow ice sheets as obstacle problems:
       well-posedness and finite element approximation,
       \emph{SIAM J.~Appl.~Math.} 72(4), 1292--1314, 2012.
+    \item[{\small [3]}] I.~Tominec, L.~Lundgren, A.~Löfgren, \& J.~Ahlkrona, Free-surface Stokes problem: stability estimates and time-step improvements, \emph{IMA J.~Numer.~Analysis}, doi:10.1093/imanum/drag117, 2026.
     \end{itemize}
   \end{block}
 
   \begin{block}{$^*$Apology}
     \small
-    Retitled from ``When a glacier evolves by Stokes flow, is it minimizing something?''  The steady-state story is the one I wanted to tell.
+    Retitled from ``When a glacier evolves by Stokes flow, is it minimizing something?''
   \end{block}
 
 \end{column}
