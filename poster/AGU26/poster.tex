@@ -95,6 +95,7 @@
 \newcommand{\Div}{\nabla\cdot}
 \newcommand{\grad}{\nabla}
 \newcommand{\eps}{\epsilon}
+\newcommand{\RR}{\mathbb{R}}
 
 % vector field figures (tikz/*field.tex)
 \newcommand{\fieldscale}{2.5}
@@ -168,18 +169,18 @@
 
 \medskip
           \begin{itemize}
-          \item[] {\normalsize subject to admissibility: $s(x) \ge b(x)$}
+          \item[] {\normalsize subject to admissibility: \alert{$s(x) \ge b(x)$} for $x\in\Omega \subset \RR^2$}
           \end{itemize}
       \item $\Lambda(s)$ Stokes domain \hfill {\small $\leftarrow$ \emph{solution}}
 
 \medskip
           \begin{itemize}
-          \item[] {\normalsize definition: $\Lambda(s) = \left\{(x,z)\,:\,b(x) < z < s(x)\right\}$}
+          \item[] {\normalsize definition: $\Lambda(s) = \left\{(x,z)\,:\,b(x) < z < s(x)\right\} \subset \RR^3$}
           \end{itemize}
       \end{itemize}
 
 \bigskip
-The coupled, steady surface-Stokes model solves for the ice flow velocity and pressure over $\Lambda(s)$, and for the glacier geometry $s$.
+The coupled steady surface-Stokes model solves for the ice velocity and pressure, over the domain $\Lambda(s)$, and for the glacier surface elevation $s(x)$.
     \end{minipage}
   \end{block}
 
@@ -196,9 +197,9 @@ The coupled, steady surface-Stokes model solves for the ice flow velocity and pr
       \end{array}\right\}
       \parbox[c]{11cm}{\normalsize\raggedright complementarity problem over $\Omega$}} \\
     (s-b) \left(-\bu|_s \cdot \bn_s - a\right) &= 0 && \\
-    -\Div\left(2\nu(D\bu)D\bu\right)+\grad p &= \rhoi\bg && \text{\normalsize stress balance in $\Lambda(s)$} \\
+    -\Div\left(2\nu D\bu\right)+\grad p &= \rhoi\bg && \text{\normalsize stress balance in $\Lambda(s)$} \\
     \Div\bu &= 0 && \text{\normalsize incompressible in $\Lambda(s)$} \\
-    \left(2\nu(D\bu)D\bu-pI\right) \bn_s &= \bzero && \text{\normalsize stress-free on $\Gamma_s \subset \partial\Lambda(s)$} \\
+    \left(2\nu D\bu-pI\right) \bn_s &= \bzero && \text{\normalsize stress-free on $\Gamma_s \subset \partial\Lambda(s)$} \\
     \phi(\bu,D\bu,p) &= 0 && \text{\normalsize sliding law on $\Gamma_b \subset \partial\Lambda(s)$}
     \end{align*}
 
@@ -213,19 +214,22 @@ The coupled, steady surface-Stokes model solves for the ice flow velocity and pr
         \begin{itemize}
         \item[{\tiny $\square$}] $\bu|_s(x) = \bzero$ where $s(x)=b(x)$ (ice free)
         \end{itemize}
-    \item $\nu(D\bu) = \nu_0 |D\bu|^{p-2}$ is effective viscosity ($p=4/3$ if $n=3$)
+    \item $\nu = \nu_0 |D\bu|^{p-2}$ is effective viscosity, with $p=4/3$ if $n=3$
     \end{itemize}
   \end{block}
 
   \begin{block}{Definition: weak surface motion operator [1]}
-\vspace{-4mm}
+\vspace{-6mm}
 \large\alert{%
     \[ F(s)[w] = - \int_\Omega (\bu|_s \cdot \bn_s) w\,dx \]
 }
 
-\vspace{-4mm}
+\vspace{-6mm}
 \normalsize
-Input: a surface elevation function $s$.  Output: the motion term in the (steady) \emph{surface kinematical equation} $-\bu|_s \cdot \bn_s = a$, \, where $\bu|_s$ is the surface velocity from Stokes.
+Input: surface elevation function $s$.
+
+\vspace{-3mm}
+Output: the motion term in the \emph{surface kinematical equation}, $-\bu|_s \cdot \bn_s = a$ in the steady case.
   \end{block}
 
   \begin{block}{Weak-form steady surface-Stokes model}
@@ -238,7 +242,7 @@ G_{\Lambda(s)}(\bu,p)[\bv,q] &= 0 &&\forall \bv,q
 \end{align*}
 
 \normalsize
-Solve a \emph{variational inequality} for $s$, simultaneously with the Stokes weak form $G_{\Lambda(s)}$ for $\bu,p$, over test surfaces $\sigma$ and test velocity/pressure $\bv,q$.
+Solve a \emph{variational inequality} for $s$, simultaneously with the Stokes weak form $G_{\Lambda(s)}$, over test surfaces $\sigma$ and test velocity/pressure pairs $\bv,q$.
   \end{block}
 
 \end{column}
@@ -252,22 +256,22 @@ Suppose $n=3$.  In the SIA the surface motion is a differential operator:
 \large
 	$$F_{\text{SIA}}(s)[w] = \Gamma \int_\Omega (s-b)^5 |\grad s|^2\grad s\cdot \grad w\,dx$$
 \normalsize
-Solutions $s$ exist to the steady SIA problem on any bed [2], and this operator is $4$-coercive on a flat bed under transformation $u = s^{8/3}$.
+Solutions $s$ exist to the steady SIA problem on any bed [2], and for $b=0$ this operator is $4$-coercive if one transforms $u = s^{8/3}$.
   \end{block}
 
   \begin{block}{Regularized surface motion operator}
-    Regularize with a bit of SIA-type diffusion:
+    Regularize the Stokes surface motion with a bit of SIA-type diffusion:
 \large\alert{%
     \[ F^\eps(s)[w] = (1-\eps)\,F(s)[w] + \eps\,\Gamma \eta_0^5\, \int_\Omega |\grad s|^2\grad s\cdot \grad w\,dx \]
 }
 \normalsize
-for thickness $\eta_0>0$ and $0<\eps\ll 1$, and $\Gamma = A_0 (\rho_i g)^3/5$ ($n=3$).
+for thickness $\eta_0>0$ and $0<\eps\ll 1$, and with $\Gamma = A_0 (\rho_i g)^3/5$ when $n=3$.
   \end{block}
 
   \begin{exampleblock}{Conjecture: Regularized surface motion is coercive}
     \large
     \alert{Conjecture [1].}  On admissible surfaces
-    $$\cK = \{\sigma \ge b\} \subset \cX = W^{1,4}(\Omega),$$
+    $$\cK = \{\sigma \ge b\} \subset \cX = W_0^{1,4}(\Omega),$$
 $F^\eps$ is \emph{$4$-coercive}.  That is, for some $\eps>0$ and $\eta_0>0$ there is $\alpha>0$ so that, for all $\sigma,s\in\cK$:
 \alert{%
     \[ \left(F^\eps(\sigma)-F^\eps(s)\right)[\sigma-s] \ge \alpha\|\sigma-s\|_\cX^4 \]
@@ -285,7 +289,7 @@ $F^\eps$ is \emph{$4$-coercive}.  That is, for some $\eps>0$ and $\eta_0>0$ ther
     \includegraphics[width=0.45\linewidth]{figs/icefree.pdf}
     \end{center}
 
-Surfaces: $s_1$ fills basins with flat ice and $s_2=b$ is ice-free.  Now we have $F(s_1)=F(s_2)=0$ with $s_1\ne s_2$, so $F$ is not even strictly monotone.
+Surfaces: $s_1$ fills basins with flat ice, while $s_2=b$ is ice-free.  Now we have $F(s_1)=F(s_2)=0$ with $s_1\ne s_2$, so $F$ is not even strictly monotone.
   \end{block}
 
 \end{column}
@@ -309,18 +313,18 @@ Surfaces: $s_1$ fills basins with flat ice and $s_2=b$ is ice-free.  Now we have
 For a variety of surfaces, on both flat and rough bed topography,
 
     \begin{center}
-    \includegraphics[width=0.384\linewidth]{figs/snapsflat.png} \hspace{0.04\linewidth}
-    \includegraphics[width=0.384\linewidth]{figs/snapsrough.png}
+    \includegraphics[width=0.35\linewidth]{figs/snapsflat.png} \hspace{0.1\linewidth}
+    \includegraphics[width=0.35\linewidth]{figs/snapsrough.png}
     \end{center}
 
-compute and histogram coercivity ratios \, $\displaystyle \rho(\sigma,s) = \frac{\left(F(\sigma)-F(s)\right)[\sigma-s]}{\|\sigma - s\|_{\cX}^4}$:
+histogram the coercivity ratios \, $\displaystyle \rho(\sigma,s) = \frac{\left(F(\sigma)-F(s)\right)[\sigma-s]}{\|\sigma - s\|_{\cX}^4}$:
 
     \begin{center}
     \histrelabel{0.456\linewidth}{figs/bflat500mNOREG.png}{$F$}{} \hspace{0.04\linewidth}
     \histrelabel{0.456\linewidth}{figs/brough500mNOREG.png}{$F$}{}
     \end{center}
 
-Note some ratios are negative, so the \emph{unregularized} $F$ is not coercive, but most cluster positive.  When slightly regularized (\alert{$\eps=0.01$}, $\eta_0=500$ m), the ratios for $F^\eps$ suggest coercivity with $\alpha$ on the order of $10^{-21}$:
+Note some ratios are negative, so the \emph{unregularized} $F$ is not coercive, but most ratios cluster positive.  When slightly regularized (\alert{$\eps=0.01$}, $\eta_0=500$ m), the ratios for $F^\eps$ suggest coercivity with $\alpha$ on the order of $10^{-21}$:
 
     \begin{center}
     \alphahist{0.456\linewidth}{figs/bflat500mREG.png}{$F^\eps$} \hspace{0.04\linewidth}
@@ -330,16 +334,18 @@ Note some ratios are negative, so the \emph{unregularized} $F$ is not coercive, 
 
   \begin{exampleblock}{Not literally minimizing \dots}
     \begin{itemize}
-    \item The glacier geometry problem is inequality-constrained, like certain optimization problems, but it is not minimization (for general beds).
-    \item I conjecture that solving for steady glacier geometry, with slight regularization in a Stokes model, acts like convex minimization.
+    \item The glacier geometry problem is inequality-constrained, like certain optimization problems, but it is not minimization for general beds.
+    \item I conjecture that solving for steady glacier geometry in a Stokes model, with slight regularization, \emph{acts like} convex minimization [1].
     \end{itemize}
   \end{exampleblock}
 
   \begin{exampleblock}{Why does understanding this matter?}
+We want \emph{performant finite element solvers based on Stokes physics}.
+
     \begin{itemize}
-    \item Coercivity is a foothold for non-shallow well-posedness, for finding steady $s$, or for implicit time stepping for $s$.
-    \item Properties of the surface operator $F(s)=-\bu|_s\cdot \bn_s$ determine time-stepping stability.  (There is a new $L^2$ bound [3].)
-    \item We want \emph{performant finite element solvers based on Stokes physics}.
+    \item Coercivity implies non-shallow well-posedness, for finding steady $s$, or for implicit time stepping for $s$ [1].
+    \item Properties of the surface operator $F(s)=-\bu|_s\cdot \bn_s$ determine time-stepping stability; this includes a new proven $L^2$ bound in [3].
+    \item One can prove a finite element error estimate for the solution $s$ [1].
     \end{itemize}
   \end{exampleblock}
 
@@ -354,7 +360,8 @@ Note some ratios are negative, so the \emph{unregularized} $F$ is not coercive, 
 
 $^*$Retitled from ``When a glacier evolves by Stokes flow, is it minimizing something?''
 
-My apologies!  I realized I should tell the steady story.
+\vspace{-4mm}
+My apologies!  (I realized I should tell the steady story.)
   \end{block}
 
 \end{column}
