@@ -36,13 +36,16 @@
 
 We consider the glacier geometry problem of determining the surface elevation when the dynamical model for the ice is a Stokes stress balance.  This time-dependent model is approximated by a single backward-Euler step of the regularized surface kinematical equation, but in variational inequality form, that is, as a weak-form free-boundary problem.  The main idea in this short note is that if we conjecture coercivity for the regularized surface motion then we can bound a Sobolev norm of the surface elevation solution in terms of the average climate and a norm of the bed elevation gradient.
 
-The time-dependent model couples the surface kinematical equation to the Stokes stress balance.  Suppose $\Omega\subset \RR^2$ is a bounded domain, denoting $x=(x_1,x_2)\in\Omega$ for locations in the map-plane.  We assume the climate data $a(t,x)$ is in $C([0,\infty); L^1(\Omega))$, and we fix a bed elevation function $b\in C^1(\bar\Omega)$.   The ice as modeled as a shear-thinning, power law fluid with Glen rheology exponent $\nn>1$ \cite{GreveBlatter2009}; typically $\nn=3$ for basic glaciological purposes.
+The time-dependent model couples the surface kinematical equation to the Stokes stress balance.  Suppose $\Omega\subset \RR^2$ is a bounded domain, denoting $x=(x_1,x_2)\in\Omega$ for locations in the map-plane.  We assume the climate data $a(t,x)$ is in $C([0,\infty); L^1(\Omega))$, and we fix a bed elevation function $b\in C^1(\bar\Omega)$.   The ice is modeled as a shear-thinning fluid, using a regularized Glen flow law with exponent $\nn>1$ \cite{Bueler2026,GreveBlatter2009}; typically $\nn=3$ for basic glaciological purposes.
 
 Reference \cite[equations (3.8), (3.13)]{Bueler2026} proposes the following Banach space for surface elevations,
 \begin{equation}
 \cX = W^{1,\rr}(\Omega) \label{eq:defineX}
 \end{equation}
-with $\rr=\nn+1>2$.  From $b$ we define a closed and convex set of admissible surface elevations:
+with $\rr=\nn+1>2$.  Letting $[L]>0$ denote a representative horizontal scale for $\Omega$, the norm on $\cX$ is
+\begin{equation}
+\|\omega\|_{\cX} = \left(\int_\Omega |\omega|^\rr\,dx + [L]^\rr \int_\Omega |\grad\omega|^\rr\,dx\right)^{1/\rr}. \label{eq:Xnorm}
+\end{equation}  From $b$ we define a closed and convex set of admissible surface elevations:
 \begin{equation}
 \cK=\{\sigma\in\cX\,:\,\sigma\ge b \text{ and } \sigma|_{\partial\Omega}=b|_{\partial\Omega}\} \label{eq:defineK}
 \end{equation}
@@ -59,11 +62,11 @@ The surface kinematical equation \cite{GreveBlatter2009} for a glacier says that
 \end{equation}
 Here $\bn_s = \left<-\frac{\partial s}{\partial x_1},-\frac{\partial s}{\partial x_2},1\right>$ is an upward surface-normal vector.  However, this equation is only true on the portion of $\Omega$ where there is ice, where $s(x)>b(x)$.  The surface elevation function $s$ solves a nonlinear complementarity problem over all of $\Omega$, and the weak form of this fluid-layer problem is a variational inequality \cite{Bueler2021conservation,KinderlehrerStampacchia1980}.
 
-In the current work we only consider a regularized form of this model.  For $\eps>0$ and $\eta_0>0$, and physical constant $\Gamma>0$, for $s\in\cK$ and $\omega \in\cX$ define the SIA-regularized surface motion as \cite[equation (4.7)]{Bueler2026}
+In the current work we only consider a regularized form of this model, and from now on we take $\nn=3$, so $\rr=4$.  For $\eps>0$ and $\eta_0>0$, and physical constant $\Gamma>0$, for $s\in\cK$ and $\omega \in\cX$ define the SIA-regularized surface motion as \cite[equation (4.7)]{Bueler2026}
 \begin{equation}
 \Phi^\eps(s)[\omega] = - (1-\eps) \int_\Omega \Big(\bu|_s \cdot \bn_s\Big) \omega\,dx + \eps\, \Gamma \eta_0^5 \int_\Omega |\grad s|^2 \grad s \cdot \grad \omega\,dx. \label{eq:defineregularizedPhi}
 \end{equation}
-This convex combination regularizes the surface motion $\Phi(s)=-\bu|_s\cdot \bn_s$, regarded as a functional acting on $\cX$, with a $\pp$-Laplacian form.  Evidence for, and discussion of, the following conjecture is given in \cite{Bueler2026}, specialized to $\rr=4$ from $\nn=3$:
+This convex combination regularizes the surface motion $\Phi(s)=-\bu|_s\cdot \bn_s$, regarded as a functional acting on $\cX$, with a $4$-Laplacian form.  Evidence for, and discussion of, the following conjecture is given in \cite[Conjecture 4.2]{Bueler2026}:
 
 \begin{conjecture} \label{conj:regcoercive}  There exists $\eps \in (0,1)$, $\eta_0>0$, and $\alpha>0$, so that $\Phi^\eps:\cK \to \cX'$ and
 \begin{equation}
@@ -76,13 +79,13 @@ Consider a backward-Euler time-step of \eqref{eq:ske} over $[0,\Delta t]$ with $
 \begin{equation}
 \bar a(x) = \frac{1}{\Delta t} \int_{0}^{\Delta t} a(t,x)\,dt \label{eq:averagea}
 \end{equation}
-be the average climate.  For a previous surface elevation $s^0\in\cX$, define the source
+be the average climate.  For a previous surface elevation $s^0\in\cK$, define the source
 \begin{equation}
 \ell(x) = s^0(x) + \int_{0}^{\Delta t} a(t,x)\,dt = s^0(x) + \Delta t\, \bar a(x). \label{eq:source}
 \end{equation}
 For a test function $\omega\in\cX$, define the regularized functional for the step:
 \begin{equation}
-F^\eps_{\Delta t}(s)[\omega] = \Delta t\,\Phi^\eps(s)[\omega] + \int_\Omega s \omega. \label{eq:regularizedF}
+F^\eps_{\Delta t}(s)[\omega] = \Delta t\,\Phi^\eps(s)[\omega] + \int_\Omega s \omega\,dx. \label{eq:regularizedF}
 \end{equation}
 
 We seek the surface elevation solution $s$, at time $\Delta t$, of the following variational inequality (VI) problem:
@@ -94,9 +97,9 @@ Observe that $s$ depends on $\Delta t$, and that $s(x) \approx s(\Delta t,x)$ is
 The main result of this note is the following \emph{a priori} bound on a solution in terms of the data $a,b$ and the regularization constants.
 
 \begin{theorem}
-Suppose Conjecture \ref{conj:regcoercive}.  There are positive constants $c_0,c_1$, depending only on $\Omega$, so that, for a solution $s\in\cK$ of VI problem \eqref{eq:regularizedvi}, the corresponding ice thickness $H=s-b$ satisfies the bound
+Suppose Conjecture \ref{conj:regcoercive}.  There are positive constants $c_0,c_1$, depending only on $\Omega$ and $[L]$, so that, for a solution $s\in\cK$ of VI problem \eqref{eq:regularizedvi}, the corresponding ice thickness $H=s-b$ satisfies the bound
 \begin{equation}
-\frac{1}{2} (\alpha \Delta t)^{4/3} \|H\|_{\cX}^4 + (\alpha \Delta t)^{1/3} \|H\|_{L^2}^2 \le c_1 \Big(c_0\left\|H^0+\Delta t\,\bar a\right\|_{L^1}  + \Delta t \eps \Gamma \eta_0^5 \|\grad b\|_{L^4}^3\Big)^{4/3} \label{eq:thebound}
+\frac{1}{2} (\alpha \Delta t)^{4/3} \|H\|_{\cX}^4 + (\alpha \Delta t)^{1/3} \|H\|_{L^2}^2 \le c_1 \Big(c_0\left\|H^0+\Delta t\,\bar a\right\|_{L^1}  + \Delta t \eps \Gamma \eta_0^5 [L]^{-1} \|\grad b\|_{L^4}^3\Big)^{4/3} \label{eq:thebound}
 \end{equation}
 where $H^0=s^0-b$ is the initial thickness and $\bar a$ is given by \eqref{eq:averagea}.
 \end{theorem}
@@ -118,31 +121,33 @@ Observe from \eqref{eq:defineregularizedPhi} that, because $\bu|_b=\bzero$, for 
 Subtract $\Delta t\Phi^\eps(b)[s-b]$ from both sides of \eqref{eq:first} to get
 \begin{align}
 \Delta t (\Phi^\eps(s) - \Phi^\eps(b))[s-b] + \|s-b\|_{L^2}^2 &\le \int_\Omega (\ell - b) (s - b) \\
- &\quad + \Delta t \int_\Omega \eps \Gamma \eta_0^4 |\grad b|^2 \grad b \cdot \grad(s-b). \notag
+ &\quad - \Delta t \int_\Omega \eps \Gamma \eta_0^5 |\grad b|^2 \grad b \cdot \grad(s-b). \notag
 \end{align}
 Now apply coercivity \eqref{eq:regcoercive} on the left side of this inequality, and write $H=s-b$:
 \begin{equation}
-\alpha \Delta t \|H\|_{\cX}^4 + \|H\|_{L^2}^2 \le \int_\Omega (\ell - b) H + \Delta t \eps \Gamma \eta_0^5 \int_\Omega |\grad b|^2 \grad b \cdot \grad H.
+\alpha \Delta t \|H\|_{\cX}^4 + \|H\|_{L^2}^2 \le \int_\Omega (\ell - b) H - \Delta t \eps \Gamma \eta_0^5 \int_\Omega |\grad b|^2 \grad b \cdot \grad H.
 \end{equation}
-Apply H\"older's inequality, using exponents $4/3$ and $4$ in the second integral, and then Sobolev's inequality:
-\begin{align}
-\alpha \Delta t \|H\|_{\cX}^4 + \|H\|_{L^2}^2 &\le \|\ell - b\|_{L^1} \|H\|_{L^\infty} + \Delta t \eps \Gamma \eta_0^5 \|\grad b\|_{L^4}^3 \|H\|_{\cX} \\
-   &\le \|H\|_{\cX} \left(c_0\|\ell - b\|_{L^1}  + \Delta t \eps \Gamma \eta_0^5 \|\grad b\|_{L^4}^3\right). \notag
-\end{align}
-Note that $c_0>0$ depends only on $\Omega$.
+Apply H\"older's inequality, using exponents $4/3$ and $4$ in the second integral:
+\begin{equation}
+\alpha \Delta t \|H\|_{\cX}^4 + \|H\|_{L^2}^2 \le \|\ell - b\|_{L^1} \|H\|_{L^\infty} + \Delta t \eps \Gamma \eta_0^5 \|\grad b\|_{L^4}^3 \|\grad H\|_{L^4}.
+\end{equation}
+By definition \eqref{eq:Xnorm}, $\|\grad H\|_{L^4} \le [L]^{-1} \|H\|_{\cX}$.  Because $H \in W_0^{1,4}(\Omega)$ and $4>2$, Sobolev's inequality gives $\|H\|_{L^\infty} \le c_0 \|H\|_{\cX}$, where $c_0>0$ depends only on $\Omega$ and $[L]$.  Thus
+\begin{equation}
+\alpha \Delta t \|H\|_{\cX}^4 + \|H\|_{L^2}^2 \le \|H\|_{\cX} \left(c_0\|\ell - b\|_{L^1}  + \Delta t \eps \Gamma \eta_0^5 [L]^{-1} \|\grad b\|_{L^4}^3\right).
+\end{equation}
 
 Let $\delta>0$.  By Young's inequality \cite{Evans2010} there is $c_2>0$ independent of $\delta$ so that
 \begin{equation}
-\alpha \Delta t \|H\|_{\cX}^4 + \|H\|_{L^2}^2 \le \delta \|H\|_{\cX}^4 + c_2 \delta^{-1/3} \left(c_0\|\ell - b\|_{L^1}  + \Delta t \eps \Gamma \eta_0^5 \|\grad b\|_{L^4}^3\right)^{4/3}.
+\alpha \Delta t \|H\|_{\cX}^4 + \|H\|_{L^2}^2 \le \delta \|H\|_{\cX}^4 + c_2 \delta^{-1/3} \left(c_0\|\ell - b\|_{L^1}  + \Delta t \eps \Gamma \eta_0^5 [L]^{-1} \|\grad b\|_{L^4}^3\right)^{4/3}.
 \end{equation}
 Choose $\delta = \alpha \Delta t/2$, and note that $\ell-b=H^0 + \Delta t\,\bar a$, to show \eqref{eq:thebound}.
 \end{proof}
 
-In the short-time limit $\Delta t\to 0$, bound \eqref{eq:thebound} essentially says $H_0\ge 0$, which is not interesting.  However, it is interesting for positive $\Delta t$, and in the long-time limit.
+In the short-time limit $\Delta t\to 0$ the left side of \eqref{eq:thebound} goes to zero while the right side does not, so the bound becomes trivial.  However, it is interesting for positive $\Delta t$, and in the long-time limit.
 
-Considering a time-dependent climate, the solution geometry of the time-dependent model \cite{Bueler2026} generally does not have a long-time limit.  However, recalling that $a \in C([0,\infty); L^1(\Omega))$, in many cases a long-time average climate does exist, as the limit
+Considering a time-dependent climate, the solution geometry of the time-dependent model \cite{Bueler2026} generally does not have a long-time limit.  However, recalling that $a \in C([0,\infty); L^1(\Omega))$, in many cases a long-time average climate does exist, as the limit in $L^1(\Omega)$
 \begin{equation}
-a^\infty(x) = \lim_{\Delta t \to \infty} \bar a(x) = \lim_{\Delta t \to \infty} \frac{1}{\Delta t} \int_0^{\Delta t} a(t,x)\,dx. \label{eq:longaverage}
+a^\infty(x) = \lim_{\Delta t \to \infty} \bar a(x) = \lim_{\Delta t \to \infty} \frac{1}{\Delta t} \int_0^{\Delta t} a(t,x)\,dt. \label{eq:longaverage}
 \end{equation}
 This limit exists when $a$ is periodic in $t$, e.g.~with a yearly or even an ice-age period, and in such cases $a^\infty = \bar a$ is the average over the period.  When $a^\infty$ exists then the solution of a backward-Euler step problem \eqref{eq:regularizedvi} is well-behaved, and for large $\Delta t$ its norm is bounded in terms of $a^\infty$ and $\grad b$.
 
@@ -158,8 +163,10 @@ Drop the $L^2$ term from the left of \eqref{eq:thebound}, and divide by $(\alpha
 \begin{equation}
 \|H\|_{\cX}^4 \le \left(c_3 \left\|\frac{1}{\Delta t} H^0+\bar a\right\|_{L^1} + c_4 \|\grad b\|_{L^4}^3\right)^{4/3}. \label{eq:longbound:first}
 \end{equation}
-(The constants $c_i$ are independent of $\Delta t$.)  By dominated convergence the $\Delta t\to\infty$ limit on the right of \eqref{eq:longbound:first} is $m=\left(c_3 \|a^\infty\|_{L^1}  + c_4 \|\grad b\|_{L^4}^3\right)^{4/3}$.  Thus $\|H\|_{\cX}^4$ is eventually bounded by $M=m+1$.
+(The constants $c_i$ are independent of $\Delta t$.)  Because $H^0$ is fixed and $\bar a \to a^\infty$ in $L^1(\Omega)$, the triangle inequality shows $\|\frac{1}{\Delta t} H^0 + \bar a\|_{L^1} \to \|a^\infty\|_{L^1}$, so the $\Delta t\to\infty$ limit on the right of \eqref{eq:longbound:first} is $m=\left(c_3 \|a^\infty\|_{L^1}  + c_4 \|\grad b\|_{L^4}^3\right)^{4/3}$.  Thus $\|H\|_{\cX}^4$ is eventually bounded by $m+1$, and \eqref{eq:longbound} holds with $M=(m+1)^{1/4}$.
 \end{proof}
+
+In fact the proof only uses that $\|\bar a\|_{L^1}$ stays bounded as $\Delta t\to\infty$.  This holds whenever $\sup_{t\ge 0} \|a(t,\cdot)\|_{L^1} < \infty$, even if limit \eqref{eq:longaverage} does not exist, because $\|\bar a\|_{L^1} \le \sup_{t\ge 0} \|a(t,\cdot)\|_{L^1}$.
 
 
 {\small
