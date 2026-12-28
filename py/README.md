@@ -14,7 +14,7 @@ cd stokes-extrude/
 pip install -e .
 ```
 
-## basic usage on short single case
+## basic usage on a single case
 
 Return to the current directory `glacier-fe-estimate/py/`.  Activate the [Firedrake](https://www.firedrakeproject.org/) venv and then run a shortened single case:
 
@@ -29,7 +29,7 @@ At the end of the simulations, coercivity ratios are sampled from the many store
 
 ## reproduce the results shown in the paper
 
-The full study takes something like 6 hours.  It does 2 bed cases (flat, rough), 3 SMB cases (neg, zero, pos), and 3 resolutions (2000m, 1000m, 500m).  It produces subdirectories and files similar to those described above.  First edit study.sh to set `generate=TRUE`.  Then
+The full study takes something like 3 to 7 hours.  It does 2 bed cases (flat, rough), 3 SMB cases (neg, zero, pos), and 3 resolutions (2000m, 1000m, 500m).  It produces subdirectories and files similar to those described above.  Do:
 
 ```bash
 bash study.sh
@@ -46,6 +46,6 @@ bash study.sh
 
 ## comments on running the experiments
 
-  * See `show.sh` and `reproduce/study.sh` for examples which run cases.
+  * See `show.sh` and `study.sh` for examples which run cases.
   * To write optional $t$-dependent image files into directory do: `python3 case.py 201 15 20 1.0 flat ratios.txt result/` or similar.  This writes `result/azero/*.png`, `result/aneg/*.png`, `result/apos/*.png`
   * To write an optional $t$-dependent `.pvd` file with Stokes results and diagnostics, also append a filename root: `python3 case.py 201 15 20 1.0 flat ratios.txt result/ result` or similar.  This writes `result_azero.pvd`, `result_aneg.pvd`, `result_apos.pvd`.

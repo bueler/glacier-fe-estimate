@@ -1,4 +1,6 @@
-GENERATE=FALSE  # set to TRUE only if you want to regenerate data.csv files
+GENERATE=TRUE  # set to TRUE  if you want to run simulations to regenerate
+               #        FALSE if you just want histograms from existing results
+
 if [ "$GENERATE" = "TRUE" ]; then
     mkdir -p reproduce/
     python3 ./case.py 101 20 50 4.0 flat ratios.txt reproduce/bflat2000m/
