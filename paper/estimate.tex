@@ -12,8 +12,7 @@
 \usepackage{tikz}
 \usetikzlibrary{math,positioning}
 
-% Used for creating new theorem and remark environments
-\newsiamremark{remark}{Remark}
+% theorem-like environments
 \newsiamthm{stdass}{Standard Assumptions}
 \newsiamthm{conjecture}{Conjecture}
 
@@ -90,7 +89,7 @@
 \title{Surface elevation errors in finite element Stokes models for glacier evolution}
 
 % Authors: full names plus addresses.
-\author{Ed Bueler\thanks{Dept.~Mathematics \& Statistics, University of Alaska Fairbanks, USA (\email{elbueler@alaska.edu}).}}
+\author{Ed Bueler\thanks{\today\\ Dept.~Mathematics \& Statistics, University of Alaska Fairbanks, USA (\email{elbueler@alaska.edu}).}}
 
 % FundRef data to be entered by SIAM
 %<funding-group specific-use="FundRef">
@@ -761,13 +760,14 @@ Thus, the formal steady limit of \eqref{eq:glacierestimate} is the quasi-optimal
 
 \subsection{Numerical convergence}  Theorem \ref{thm:glacierapp} is not a convergence theorem.  It bounds the error of a single time step, it is conditional on Conjectures \ref{conj:lipschitz} and \ref{conj:regcoercive}, and it says nothing about how errors accumulate over many steps.  The following remarks therefore involve some speculation.
 
-Regarding temporal refinement, as $\Delta t\to 0$ over a fixed mesh, terms 1 and 2 in \eqref{eq:glacierestimate}, and the $\cX$-norm part of term 3, are $O(\Delta t)$, and the bound degenerates to $\|e_h\|_{L^2}\lesssim\|\Pi_h(s)-s\|_{L^2}$.  Simply summing such $O(1)$ single-step errors would not converge.  Instead, space-time convergence needs stability of the time-step map with respect to $s^{n-1}$, though pursuing this is outside of our scope.
+Regarding temporal refinement, as $\Delta t\to 0$ over a fixed mesh, terms 1 and 2 in \eqref{eq:glacierestimate}, and the $\cX$-norm part of term 3, are $O(\Delta t)$, and the bound degenerates to $\|e_h\|_{L^2}\lesssim\|\Pi_h(s)-s\|_{L^2}$.  Simply summing such $O(1)$ single-step errors would not converge.  Instead, space-time convergence needs stability of the time-step map with respect to $s^{n-1}$.  Pursuing this is outside of our scope.
 
-Consider 2D mesh refinement $h\to 0$ for a fixed time step.  Each term in \eqref{eq:glacierestimate} should shrink: term 1 through more accurate bed interpolation $b_h\approx b$ near the free boundary, term 2 through a more accurate Stokes solution (presumably requiring 3D refinement), and term 3 through better approximation of $s$ in $\cX_h$.
-
-Precise convergence rates are harder.  If $s\in W^{2,\mu}(\Omega)$ for some $\mu\in[4,\infty]$, and ignoring the truncation occurring in $\Pi_h$, interpolation theory \cite[Theorem 3.1.6]{Ciarlet2002} gives $\|\Pi_h(s)-s\|_\cX = O(h)$, so term 3 is $O(h^{4/3})$ and one might expect $\|e_h\|_\cX = O(h^{1/3})$.  (Theorem 4.3 in \cite{JouvetBueler2012} makes a comparable assumption for an SIA model.)  However, $s\in W^{2,\mu}$ would force the surface to be tangent to the bed at the glacier margin, which real glaciers do not do; $s\in W^{1,4}$ is credible but $s\in W^{2,\mu}$ is not.
+Now consider 2D mesh refinement $h\to 0$ for a fixed time step.  Each term in \eqref{eq:glacierestimate} should shrink: term 1 through more accurate bed interpolation $b_h\approx b$ near the free boundary, term 2 through a more accurate Stokes solution (presumably requiring 3D refinement), and term 3 through better approximation of $s$ in $\cX_h$.  However, precise convergence rates are harder.  If $s\in W^{2,\mu}(\Omega)$ for some $\mu\in[4,\infty]$, and ignoring the truncation occurring in $\Pi_h$, interpolation theory \cite[Theorem 3.1.6]{Ciarlet2002} gives $\|\Pi_h(s)-s\|_\cX = O(h)$, so term 3 is $O(h^{4/3})$ and one might expect $\|e_h\|_\cX = O(h^{1/3})$.  (Theorem 4.3 in \cite{JouvetBueler2012} makes a comparable assumption for an SIA model.)  However, $s\in W^{2,\mu}$ would force the surface to be tangent to the bed at the glacier margin, which real glaciers do not do; $s\in W^{1,4}$ is credible but $s\in W^{2,\mu}$ is not.
 
 Considering the Stokes domain $\Lambda=\Lambda(b_h,s_h)$ used in term 2 as fixed for the moment, and assuming regularity for $\bu,p$, and a discrete inf-sup condition for the elements, mixed FE theory gives velocity errors $O(h^{\kappa/2})$ for some $\pp \le \kappa \le 2$ \cite{JouvetRappaz2011}.  However, the constant depends on the domain $\Lambda$, equivalently on $s_h$, which itself changes under refinement.  A convergence proof would need uniform control on all $h$-dependent constants, and we do not currently know how to obtain it.
+
+\emph{Remark.}  Regarding modern approaches to the numerical solution of the finite NCP systems arising from the coupled implicit-step VI problems \eqref{eq:fe:vi} or \eqref{eq:fe:regularizedvi}, or their steady-state versions, we note these are \emph{obstacle problems} \cite{KinderlehrerStampacchia1980}.  Specialized techniques developed for obstacle problems are therefore natural tools in further research.  The low regularity of obstacle problem solutions, specifically at free boundaries, has led to the use of low-order elements even for nice operators (e.g.~Laplacian) and smooth obstacle data.  Adaptive $h$-refinement based on \emph{a posteriori} estimators has been developed for the classical obstacle problem, e.g.~the $L^\infty$ theory of \cite{NochettoSiebertVeeser2003}.  Such techniques would at least adapt 2D meshes, over $\Omega$, to the glacier margin and rough bed topography areas of the previous numerical surface $s_h^{n-1}$, from which an extruded mesh for that coupled problem, including the 3D Stokes solve, can be built.  (However, fully time-dependent $h$-adaptation is less clear.)  On the other hand, multilevel solvers developed for obstacle problems, e.g.~a Stokes extension of the multigrid steady-state SIA obstacle problem solver in \cite{BuelerFarrell2024}, would be needed to achieve optimal solution times, i.e.~proportional to degrees of freedom.  However, the same operator smoothing properties conjectured herein are also key to achieving optimal performance via a multilevel solver.
+
 
 
 \section{Conclusion} \label{sec:conclusion}
