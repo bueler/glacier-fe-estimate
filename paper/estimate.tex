@@ -764,7 +764,15 @@ Now consider 2D mesh refinement $h\to 0$ for a fixed time step.  Each term in \e
 
 Considering the Stokes domain $\Lambda=\Lambda(b_h,s_h)$ used in term 2 as fixed for the moment, and assuming regularity for $\bu,p$, and a discrete inf-sup condition for the elements, mixed FE theory gives velocity errors $O(h^{\kappa/2})$ for some $\pp \le \kappa \le 2$ \cite{JouvetRappaz2011}.  However, the constant depends on the domain $\Lambda$, equivalently on $s_h$, which itself changes under refinement.  A convergence proof would need uniform control on all $h$-dependent constants, and we do not currently know how to obtain it.
 
-\emph{Remark.}  As already noted, the coupled implicit-step problems \eqref{eq:be:vi} and \eqref{eq:regularizedvi} are \emph{obstacle problems} \cite{JouvetBueler2012,KinderlehrerStampacchia1980}, as are their steady-state versions.  Regarding performant numerical solution approaches, specialized techniques developed for obstacle problems are thus natural research directions.  The low regularity of solutions near free boundaries means that low-order elements have been the dominant choice even for nice operators (e.g.~Laplacian) and smooth obstacle data \cite[Chapter 5]{Ciarlet2002}.  Recently-developed latent-variable approaches are a possible route to higher-order approximation \cite{Dokkenetal2025}.  Adaptive $h$-refinement based on \emph{a posteriori} estimators has been developed for the classical obstacle problem, e.g.~the $L^\infty$ theory of \cite{NochettoSiebertVeeser2003}.  If extended to the surface-motion operator $\Phi^\eps$ here, such a technique could at least generate 2D meshes (over $\Omega$) adapted to the glacier margin of the previous numerical surface $s_h^{n-1}$, and to any locally-rough bed topography.  (However, fully time-dependent $h$-adaptation is less clear.)  Over the 2D adapted mesh, an extruded 3D mesh can then be built for the coupled surface-Stokes solver.  On the other hand, multilevel solvers developed for obstacle problems, e.g.~a possible Stokes extension of the multigrid steady-state SIA obstacle problem solver in \cite{BuelerFarrell2024}, would be needed to achieve optimal solution times, i.e.~proportional to 3D degrees of freedom.  In any case, the same operator smoothness properties as conjectured in the current work (for $\Phi^\eps$) would also be at the heart of an effective \emph{a posteriori} estimator or an optimal-performance multilevel approach.
+\subsection{Computational techniques}  As already noted, the coupled implicit-step problems \eqref{eq:be:vi} and \eqref{eq:regularizedvi} are \emph{obstacle problems} \cite{JouvetBueler2012,KinderlehrerStampacchia1980}.  Regarding performant numerical solutions, it follows that specialized techniques developed for obstacle problems are natural research directions.
+
+Even for nice operators (e.g.~Laplacian) and smooth obstacle data, the low regularity of solutions near free boundaries means that low-order elements have long been the dominant choice \cite[Chapter 5]{Ciarlet2002}.  Recently-developed latent-variable approaches are a possible route to higher-order approximation \cite{Dokkenetal2025}.
+
+Adaptive $h$-refinement based on \emph{a posteriori} estimators has been developed for the classical obstacle problem, e.g.~the $L^\infty$ theory of \cite{NochettoSiebertVeeser2003}.  If extended to the operators $\Phi^\eps$ or $F_{\Delta t}^\eps$ here, such a technique would generate 2D meshes (over $\Omega$) refined near the glacier margin of the previous numerical surface $s_h^{n-1}$, refined to locally-rough bed topography, and generally refined to areas where the surface kinematical equation was poorly approximated.  As in the Appendix \ref{app:numerical} computations here, an extruded 3D mesh can then be built over that 2D mesh for the coupled surface-Stokes solver.  However, implementing fully time-dependent $h$-refinement or $h$-adaptation is less clear.
+
+Multilevel solvers developed for obstacle problems, e.g.~the steady-state SIA obstacle problem solver in \cite{BuelerFarrell2024}, could be extended to the coupled Stokes model herein.  This might achieve optimal solution times proportional to degrees of freedom.
+
+In any case, the same operator smoothness properties conjectured here would be central to accurate higher-order approximation, an effective \emph{a posteriori} estimator, or an optimal-performance multilevel approach.
 
 
 
@@ -785,6 +793,7 @@ We do not possess a proof, or dis-proof, of the well-posedness of regularized pr
 \bibliographystyle{siamplain}
 \bibliography{estimate}
 
+\medskip
 \appendix
 \section{Proof of Lemma \ref{lem:stokesapriori}} \label{app:provestokesapriori}
 
